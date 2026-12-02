@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07110e">
+<title>My Finance 2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#07110e;--panel:#101d18;--panel2:#162720;--green:#36c98b;--muted:#9aada4;--red:#ff7777;--line:#263b31}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f2f7f4;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 15px calc(24px + env(safe-area-inset-bottom))}
+header{padding:22px 2px 16px}h1{font-size:25px;margin:0 0 5px}small,.muted{color:var(--muted)}.sub{font-size:13px}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 14px}nav button{white-space:nowrap;background:var(--panel2);border:1px solid var(--line);color:#dce9e2;border-radius:12px;padding:10px 13px}nav button.active{background:var(--green);color:#062016;font-weight:700}
+section{display:none}section.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}.metric{font-size:22px;font-weight:750;margin-top:7px}.green{color:var(--green)}.red{color:var(--red)}h2{font-size:18px;margin:8px 0 12px}h3{font-size:15px;margin:0 0 10px}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}input,select{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#09150f;color:white;font-size:16px}button.primary{width:100%;border:0;background:var(--green);color:#052016;font-weight:750;padding:13px;border-radius:12px;margin-top:12px;font-size:15px}button.secondary{background:var(--panel2);color:#e7f1eb;border:1px solid var(--line);padding:10px 12px;border-radius:10px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.item{padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:var(--panel2);color:var(--muted)}.hint{font-size:12px;color:var(--muted);line-height:1.5}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1}.empty{color:var(--muted);text-align:center;padding:20px 5px}
+</style>
+</head>
+<body>
+<header><h1>My Finance <span class="green">2027</span></h1><div class="sub muted">Անձնական ֆինանսների կառավարում · Local տարբերակ</div></header>
+<nav>
+<button class="active" data-tab="home">Գլխավոր</button><button data-tab="transactions">Գործարքներ</button><button data-tab="debts">Պարտքեր</button><button data-tab="settings">Կարգավորումներ</button>
+</nav>
+<section id="home" class="active">
+<div class="grid">
+<div class="card"><div class="muted">Ամսական եկամուտ</div><div class="metric green" id="incomeTotal">250,000 ֏</div></div>
+<div class="card"><div class="muted">Այս ամսվա ծախսեր</div><div class="metric red" id="expenseTotal">0 ֏</div></div>
+<div class="card"><div class="muted">Մնացորդ</div><div class="metric" id="balanceTotal">250,000 ֏</div></div>
+<div class="card"><div class="muted">Խնայողություններ</div><div class="metric" id="savingTotal">0 ֏</div></div>
+</div>
+<div class="card"><h3>Ամսական եկամուտներ</h3><div class="row"><span>Հիմնական աշխատավարձ</span><b id="salaryShow">200,000 ֏</b></div><div class="row" style="margin-top:9px"><span>Լրացուցիչ եկամուտ</span><b id="extraShow">50,000 ֏</b></div></div>
+<div class="card"><h3>Պարտքերի մնացորդ</h3><div id="debtSummary"></div></div>
+<div class="card"><div class="row"><h3>Վերջին գործարքներ</h3><span class="pill" id="txCount">0</span></div><div id="recentList" class="empty">Գործարքներ դեռ չկան</div></div>
+</section>
+<section id="transactions">
+<div class="card"><h2>Ավելացնել գործարք</h2>
+<label>Գործարքի տեսակ</label><select id="type"><option value="expense">Ծախս</option><option value="income">Եկամուտ</option><option value="saving">Խնայողություն</option><option value="payment">Պարտքի վճարում</option></select>
+<label>Նկարագրություն</label><input id="desc" placeholder="Օրինակ՝ սնունդ, բենզին">
+<label>Գումար (դրամ)</label><input id="amount" type="number" inputmode="numeric" min="1" placeholder="0">
+<label>Ամսաթիվ</label><input id="date" type="date">
+<div id="debtSelectWrap" style="display:none"><label>Ո՞ր պարտքին</label><select id="debtSelect"><option value="bank">Բանկ</option><option value="personal">Անձնական</option><option value="penalty">Տույժ</option></select></div>
+<button class="primary" id="addTx">Ավելացնել</button></div>
+<div class="card"><h2>Գործարքների պատմություն</h2><div id="txList" class="empty">Գործարքներ դեռ չկան</div></div>
+</section>
+<section id="debts">
+<div class="card"><h2>Պարտքերի կառավարում</h2><div class="hint">Վճարում գրանցելիս համապատասխան պարտքի մնացորդը ինքնաշխատ կնվազի։</div><div id="debtList"></div></div>
+</section>
+<section id="settings">
+<div class="card"><h2>Եկամուտների կարգավորում</h2><label>Հիմնական աշխատավարձ</label><input id="salary" type="number" inputmode="numeric"><label>Լրացուցիչ ամսական եկամուտ</label><input id="extra" type="number" inputmode="numeric"><button class="primary" id="saveSettings">Պահպանել</button></div>
+<div class="card"><h2>Տվյալների պահուստավորում</h2><div class="hint">Պարբերաբար արտահանիր JSON պահուստային ֆայլը, որպեսզի տվյալները չկորչեն։</div><div class="actions"><button class="secondary" id="export">Արտահանել պահուստը</button><button class="secondary" id="importBtn">Ներմուծել պահուստը</button></div><input id="importFile" type="file" accept="application/json" style="display:none"><p class="hint">Տվյալները պահվում են այս դիտարկչի տեղային հիշողության մեջ։ Մաքրելուց կամ հավելվածը փոխելուց հետո կարող են կորչել։</p></div>
+</section>
+<script>
+const KEY='myFinance2027LocalV1';
+const initial={salary:200000,extra:50000,savings:0,debts:{bank:380000,personal:300000,penalty:375000},transactions:[]};
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY))||structuredClone(initial)}catch(e){data=JSON.parse(JSON.stringify(initial))}
+const fmt=n=>Number(n||0).toLocaleString('en-US')+' ֏';
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const names={bank:'Բանկային պարտք',personal:'Անձնական պարտք',penalty:'Տույժ'};
+function monthTx(){let d=new Date();let m=d.toISOString().slice(0,7);return data.transactions.filter(t=>t.date&&t.date.slice(0,7)===m)}
+function totals(){let ts=monthTx(),inc=ts.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0),exp=ts.filter(t=>t.type==='expense'||t.type==='payment').reduce((s,t)=>s+t.amount,0),sav=ts.filter(t=>t.type==='saving').reduce((s,t)=>s+t.amount,0);return{inc,exp,sav}}
+function render(){let t=totals(),income=Number(data.salary)+Number(data.extra)+t.inc;document.getElementById('incomeTotal').textContent=fmt(income);document.getElementById('expenseTotal').textContent=fmt(t.exp);document.getElementById('balanceTotal').textContent=fmt(income-t.exp-t.sav);document.getElementById('savingTotal').textContent=fmt(Number(data.savings)+t.sav);document.getElementById('salaryShow').textContent=fmt(data.salary);document.getElementById('extraShow').textContent=fmt(data.extra);document.getElementById('salary').value=data.salary;document.getElementById('extra').value=data.extra;document.getElementById('txCount').textContent=data.transactions.length;
+let ds=Object.entries(data.debts).map(([k,v])=>`<div class="row item"><span>${names[k]}</span><b>${fmt(v)}</b></div>`).join('');document.getElementById('debtSummary').innerHTML=ds;document.getElementById('debtList').innerHTML=ds;
+let html=data.transactions.slice().reverse().map((x,i)=>`<div class="item"><div class="row"><b>${esc(x.desc||'Գործարք')}</b><b class="${x.type==='income'?'green':x.type==='saving'?'green':'red'}">${x.type==='income'?'+':'−'}${fmt(x.amount)}</b></div><div class="row hint"><span>${x.date||''} · ${typeName(x)}</span><button class="secondary" data-del="${data.transactions.length-1-i}">Ջնջել</button></div></div>`).join('');document.getElementById('txList').innerHTML=html||'<div class="empty">Գործարքներ դեռ չկան</div>';document.getElementById('recentList').innerHTML=html?html.split('</div>').slice(0,4).join('</div>')+'</div>':'Գործարքներ դեռ չկան';}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function typeName(t){return{expense:'Ծախս',income:'Եկամուտ',saving:'Խնայողություն',payment:'Պարտքի վճարում'}[t.type]}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')});
+document.getElementById('type').onchange=e=>document.getElementById('debtSelectWrap').style.display=e.target.value==='payment'?'block':'none';
+document.getElementById('date').value=new Date().toISOString().slice(0,10);
+document.getElementById('addTx').onclick=()=>{let amount=Number(document.getElementById('amount').value),desc=document.getElementById('desc').value.trim(),type=document.getElementById('type').value,date=document.getElementById('date').value;if(!amount||amount<1){alert('Մուտքագրիր ճիշտ գումար։');return}let tx={type,amount,desc,date};if(type==='payment'){let k=document.getElementById('debtSelect').value;if(amount>data.debts[k]){alert('Վճարման գումարը մեծ է պարտքի մնացորդից։');return}data.debts[k]-=amount;tx.debt=k}if(type==='saving')data.savings+=0;data.transactions.push(tx);save();document.getElementById('amount').value='';document.getElementById('desc').value='';render();alert('Գործարքը պահպանվեց։')};
+document.getElementById('txList').onclick=e=>{let b=e.target.closest('[data-del]');if(!b)return;let i=Number(b.dataset.del),tx=data.transactions[i];if(tx.type==='payment'&&tx.debt)data.debts[tx.debt]+=tx.amount;if(tx.type==='saving'){}data.transactions.splice(i,1);save();render()};
+document.getElementById('saveSettings').onclick=()=>{data.salary=Math.max(0,Number(document.getElementById('salary').value)||0);data.extra=Math.max(0,Number(document.getElementById('extra').value)||0);save();render();alert('Պահպանվեց։')};
+document.getElementById('export').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-finance-2027-backup.json';a.click();URL.revokeObjectURL(url)};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!d.debts||!Array.isArray(d.transactions))throw Error();data=d;save();render();alert('Պահուստը ներմուծվեց։')}catch(err){alert('Ֆայլը ճիշտ պահուստային ֆայլ չէ։')}};
+render();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body></html>
