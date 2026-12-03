@@ -20,7 +20,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}input,se
 <body>
 <header><h1>My Finance <span class="green">2027</span></h1><div class="sub muted">Անձնական ֆինանսների կառավարում · Local տարբերակ</div></header>
 <nav>
-<button class="active" data-tab="transactions">Գործարքներ</button><button data-tab="home">Գլխավոր</button><button data-tab="debts">Պարտքեր</button><button data-tab="settings">Կարգավորումներ</button>
+<button class="active" data-tab="transactions">Գործարքներ</button><button data-tab="home">Գլխավոր</button><button data-tab="budgets">Ծախսերի սահմանաչափեր</button><button data-tab="debts">Պարտքեր</button><button data-tab="settings">Կարգավորումներ</button>
 </nav>
 <section id="home">
 <div class="grid">
@@ -43,6 +43,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}input,se
 <button class="primary sticky-save" id="addTx">Պահպանել գործարքը</button><div id="txSuccess" class="success" role="status">Գործարքը պահպանվեց։ Կարող ես գրանցել հաջորդը։</div></div>
 <div class="card"><h2>Գործարքների պատմություն</h2><div id="txList" class="empty">Գործարքներ դեռ չկան</div></div>
 </section>
+<section id="budgets"><div class="card"><h2>Ամսական ծախսերի սահմանաչափեր</h2><div class="hint">Սահմանիր յուրաքանչյուր կատեգորիայի ամսական սահմանաչափը․ ծրագիրը կհաշվի ծախսված և մնացած գումարը։</div><div id="budgetList"></div></div></section>
 <section id="debts">
 <div class="card"><h2>Պարտքերի կառավարում</h2><div class="hint">Վճարում գրանցելիս համապատասխան պարտքի մնացորդը ինքնաշխատ կնվազի։</div><div id="debtList"></div></div>
 </section>
